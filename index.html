@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Review · Modules 1–3 · Full Blast Plus 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1d2a; --muted:#5d6275; --line:#e4e1d8; --paper:#fbf8f1; --card:#ffffff;
+  --ok:#1f9d6b; --okbg:#e3f6ee; --bad:#d64545; --badbg:#fdeaea;
+  --c:#0f8b8d; --c2:#d9f1f0; /* pair colour, changed per pair */
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5}
+h1,h2,h3,.display{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
+button{font-family:inherit;cursor:pointer}
+.p1{--c:#0f8b8d;--c2:#d9f1f0}
+.p2{--c:#e0533d;--c2:#fde5df}
+.p3{--c:#6b4fd8;--c2:#e9e4fc}
+
+/* ---------- HOME ---------- */
+.home{max-width:1100px;margin:0 auto;padding:40px 22px 60px}
+.badge{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.home h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:18px 0 12px;font-weight:800}
+.home h1 span{background:linear-gradient(120deg,#0f8b8d,#e0533d 55%,#6b4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home .lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 30px}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.paircard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:.18s;position:relative;overflow:hidden}
+.paircard:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 30px -18px var(--c)}
+.paircard .num{font-family:Unbounded;font-size:56px;font-weight:800;color:var(--c);line-height:1}
+.paircard h2{margin:0;font-size:21px}
+.paircard .pages{color:var(--muted);font-size:14px;font-weight:600}
+.paircard ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.paircard .go{margin-top:auto;background:var(--c);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px}
+.paircard .bar{height:8px;background:var(--c2);border-radius:9px;overflow:hidden}
+.paircard .bar i{display:block;height:100%;background:var(--c);width:0}
+.howto{margin-top:30px;background:#fff;border:2px dashed var(--line);border-radius:20px;padding:18px 22px;color:var(--muted);font-size:15px}
+.howto b{color:var(--ink)}
+
+/* ---------- LESSON LAYOUT ---------- */
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:#fff;border-right:2px solid var(--line);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.back{background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;padding:4px 0;margin-bottom:10px}
+.back:hover{color:var(--ink)}
+aside h2{font-size:18px;margin:4px 0 2px;color:var(--c)}
+aside .sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps button{width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:12px;padding:9px 10px;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;font-size:14.5px;font-weight:600;color:var(--ink)}
+.steps button:hover{background:var(--paper)}
+.steps button.on{background:var(--c2);border-color:var(--c)}
+.steps .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted)}
+.steps .done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps .min{font-size:12.5px;color:var(--muted);font-weight:700}
+.total{margin-top:14px;font-size:13px;color:var(--muted);border-top:2px solid var(--line);padding-top:12px}
+
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1000px;width:100%}
+.stephead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.kicker{font-weight:800;color:var(--c);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.stephead h1{font-size:clamp(24px,3.4vw,36px);margin:4px 0 0;line-height:1.15}
+.timer{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px}
+.timer .t{font-family:Unbounded;font-weight:700;font-size:20px;min-width:72px;text-align:center}
+.timer .t.low{color:var(--bad)}
+.timer button{border:0;background:var(--c);color:#fff;border-radius:10px;padding:7px 11px;font-weight:800;font-size:13px}
+.timer button.ghost{background:var(--paper);color:var(--ink)}
+.intro{font-size:18px;color:var(--muted);margin:0 0 18px}
+
+.rule{background:var(--c2);border-radius:var(--radius);padding:20px 22px;margin-bottom:20px;border-left:6px solid var(--c)}
+.rule h3{margin:0 0 8px;font-size:17px}
+.rule p{margin:6px 0}
+.rule table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:10px 0;font-size:15.5px}
+.rule th,.rule td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rule th{background:var(--c);color:#fff;font-weight:700}
+.rule .ex{font-style:italic}
+.rule mark{background:#fff3b0;padding:0 3px;border-radius:4px}
+.rule .warn{background:#fff;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+
+.task{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
+.task .ins{font-weight:800;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.task .ins .n{background:var(--ink);color:#fff;border-radius:8px;padding:1px 9px;font-size:14px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.qt{font-weight:600;margin-bottom:8px}
+.qt .i{color:var(--c);font-weight:800;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600;font-size:15.5px;color:var(--ink);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--c);background:#fff}
+.opt.sel{border-color:var(--c);background:var(--c2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#0b5c3d}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:#8a1f1f;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.gapq{line-height:2.3}
+.gapq input{font:inherit;font-weight:700;border:0;border-bottom:3px solid var(--c);background:var(--c2);border-radius:8px 8px 0 0;padding:2px 8px;min-width:110px;width:auto;color:var(--ink);outline:none}
+.gapq input:focus{background:#fff}
+.gapq input.ok{border-color:var(--ok);background:var(--okbg)}
+.gapq input.bad{border-color:var(--bad);background:var(--badbg)}
+.fix{display:inline-block;font-size:13.5px;font-weight:800;color:var(--ok);margin-left:6px}
+.mrow{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .l{font-weight:800}
+.mrow select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.mrow select.ok{border-color:var(--ok);background:var(--okbg)}
+.mrow select.bad{border-color:var(--bad);background:var(--badbg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:800;font-size:15px;background:var(--c);color:#fff}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.score{font-weight:800;font-size:15px;padding:6px 12px;border-radius:10px;background:var(--paper)}
+.score.good{background:var(--okbg);color:#0b5c3d}
+.score.mid{background:#fff3d6;color:#7a5600}
+.score.low{background:var(--badbg);color:#8a1f1f}
+
+.reading{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-bottom:18px;position:relative}
+.reading h3{margin:0 0 4px;font-size:22px}
+.reading .by{color:var(--muted);font-size:14px;font-weight:700;margin-bottom:12px}
+.reading p{margin:0 0 12px;font-size:17.5px;line-height:1.65}
+.reading .who{font-weight:800;color:var(--c)}
+.tip{background:#fff8e1;border:2px solid #f3dc8f;border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:15.5px}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nav .btn{padding:13px 22px;font-size:16px}
+
+.result{background:var(--ink);color:#fff;border-radius:24px;padding:28px;text-align:center;margin-top:18px}
+.result .big{font-family:Unbounded;font-size:72px;font-weight:800;line-height:1}
+.result .big small{font-size:28px;opacity:.6}
+.result p{margin:8px 0;opacity:.85}
+.namebox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.namebox input{font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;min-width:260px}
+
+.menu-toggle{display:none}
+@media (max-width:860px){
+  .pairs{grid-template-columns:1fr}
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:2px solid var(--line)}
+  .steps{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .steps li{flex:0 0 auto}
+  .steps button{grid-template-columns:24px auto;white-space:nowrap}
+  .steps .min{display:none}
+  .mrow{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* =================================================================
+   DATA — Full Blast Plus 8, pp. 5–38 (Modules 1–3)
+   Types: mcq | tf | gap | match | read | tip | exam
+   mcq: o[0] is the correct answer (options are shuffled on screen)
+   gap: "___" = input; a = answers for each gap, alternatives with |
+   ================================================================= */
+const DATA = [
+{ cls:'p1', title:'Module 1 · School life', pages:'pp. 5–16',
+  topics:['School types & facilities','Exams & technology words','Phrasal verbs with look / come','Present Simple vs Continuous','Comparisons','Past Simple & used to','some / any / no / every','Reading + linking words'],
+  steps:[
+  { title:'Warm-up: What do you remember?', min:5,
+    intro:'Let\'s wake up our memory! Quick questions about the stories from Module 1.',
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'“Homeschooling” is when…', o:['parents or a tutor teach a child at home','students live at school during term time','students learn to play an instrument']},
+      {q:'“Philately” means…', o:['collecting stamps','spelling difficult words','studying old books']},
+      {q:'In a spelling bee, you have to…', o:['spell words correctly','collect insects','write a long essay']},
+      {q:'A “digital detox” is…', o:['a time without phones and the Internet','a new computer game','a school IT lesson']},
+      {q:'Lucy couldn\'t find the book because she looked under the letter…', o:['F','P','S']}
+    ]}]},
+  { title:'Vocabulary: Schools & school rules', min:10,
+    intro:'Types of schools, school facilities (rooms) and school rules — pp. 6–7.',
+    tasks:[
+      {t:'match', instr:'Match the words with their meanings.', items:[
+        ['boarding school','students live at the school during term time'],
+        ['sports school','students train as athletes and also have regular classes'],
+        ['music school','students learn an instrument and study to become musicians'],
+        ['homeschooling','parents or a tutor teach a child at home'],
+        ['first aid room','you go there if you feel ill or get hurt'],
+        ['head teacher\'s office','the room of the person who runs the school'],
+        ['drama room','students rehearse and act out plays there'],
+        ['science lab','students do chemistry and biology experiments there']
+      ]},
+      {t:'gap', instr:'Complete the school rules with ONE word.', items:[
+        {q:'Always get to class ___ time.', a:['on']},
+        {q:'Listen to your teachers and ___ their instructions.', a:['follow']},
+        {q:'Treat your teachers and fellow students with ___.', a:['respect']},
+        {q:'Complete your homework ___ the deadline.', a:['by']}
+      ]}
+    ]},
+  { title:'Vocabulary: Exams & technology', min:10,
+    intro:'Word partners (collocations): attend / sit / pass / fail / miss / get / revise for — p. 8. Technology verbs — p. 10.',
+    rule:`<h3>📌 Remember the word partners</h3>
+      <table><tr><th>Verb</th><th>+ what?</th></tr>
+      <tr><td><b>attend</b></td><td>a class / a lesson / a course / school</td></tr>
+      <tr><td><b>sit (for) / take</b></td><td>an exam / a test</td></tr>
+      <tr><td><b>do well in / pass / fail</b></td><td>an exam / a test</td></tr>
+      <tr><td><b>miss</b></td><td>an exam / a class / a lesson / school</td></tr>
+      <tr><td><b>get</b></td><td>exam results / good or bad marks</td></tr>
+      <tr><td><b>revise for</b></td><td>an exam / a test</td></tr></table>`,
+    tasks:[
+      {t:'mcq', instr:'Choose the correct verb.', items:[
+        {q:'Hurry up! You\'re going to ___ your karate class.', o:['miss','fail','pass']},
+        {q:'I ___ an English course on Saturdays.', o:['attend','revise','get']},
+        {q:'He studied a lot, so he ___ the exam easily.', o:['passed','missed','attended']},
+        {q:'I\'m nervous — I\'m ___ my maths test tomorrow.', o:['taking','attending','getting']},
+        {q:'She didn\'t study at all and she ___ the test.', o:['failed','attended','revised']},
+        {q:'We need to ___ for the history test on Friday.', o:['revise','pass','get']},
+        {q:'When will we ___ our exam results?', o:['get','do','attend']},
+        {q:'Tom always does well ___ physics tests.', o:['in','at','on']}
+      ]},
+      {t:'match', instr:'Technology: match the verbs with the words.', items:[
+        ['download','music, apps, videos'],
+        ['make','a phone call / a video call'],
+        ['send / receive','text messages, emails'],
+        ['connect','to the Internet']
+      ]}
+    ]},
+  { title:'Phrasal verbs: look & come', min:8,
+    intro:'Phrasal verbs from p. 13. A phrasal verb = verb + small word, and together they have a NEW meaning.',
+    rule:`<h3>📌 Phrasal verbs</h3>
+      <table><tr><th>Phrasal verb</th><th>Meaning</th><th>Українською</th></tr>
+      <tr><td><b>look out!</b></td><td>be careful</td><td>обережно!</td></tr>
+      <tr><td><b>look after</b></td><td>take care of</td><td>доглядати</td></tr>
+      <tr><td><b>look forward to</b></td><td>feel excited about something in the future</td><td>з нетерпінням чекати</td></tr>
+      <tr><td><b>look up</b></td><td>search for information (e.g. in a dictionary)</td><td>шукати (у словнику)</td></tr>
+      <tr><td><b>come round</b></td><td>visit someone's house</td><td>зайти в гості</td></tr>
+      <tr><td><b>come up with</b></td><td>produce or find an idea / answer</td><td>придумати</td></tr></table>`,
+    tasks:[{t:'mcq', instr:'Choose the correct phrasal verb.', items:[
+      {q:'___! There\'s a car coming!', o:['Look out','Look up','Come round']},
+      {q:'Can you ___ my dog while I\'m on holiday?', o:['look after','look up','come up with']},
+      {q:'I\'m really ___ the school trip next week!', o:['looking forward to','looking after','coming round']},
+      {q:'Why don\'t you ___ to my place after school?', o:['come round','look out','look up']},
+      {q:'Our team ___ a brilliant idea for the project.', o:['came up with','looked after','came round']},
+      {q:'If you don\'t know a word, ___ in a dictionary.', o:['look it up','look it after','come it up']}
+    ]}]},
+  { title:'Grammar: Present Simple vs Present Continuous', min:12,
+    intro:'p. 7. Two present tenses — when do we use each one?',
+    rule:`<h3>📌 Present Simple vs Present Continuous (Progressive)</h3>
+      <table><tr><th>Present Simple</th><th>Present Continuous</th></tr>
+      <tr><td>Звички, те, що відбувається регулярно, факти.<br><b>I play / he play<mark>s</mark></b><br>Слова-підказки: <i>usually, always, often, every day, on Mondays, rarely</i></td>
+      <td>Дія відбувається <b>зараз</b> або це <b>домовленість на майбутнє</b>.<br><b>am / is / are + V-ing</b><br>Слова-підказки: <i>now, at the moment, today, Look! Listen!</i></td></tr>
+      <tr><td class="ex">We usually play football in the garden.</td><td class="ex">Today we're playing computer games. The match starts at 3.00 — are you coming with us?</td></tr></table>
+      <div class="warn">⚠️ <b>Stative verbs</b> (дієслова стану: <i>like, love, hate, want, need, know, understand, see, believe</i>) зазвичай <b>НЕ</b> вживаються в Continuous: <span class="ex">I <s>am wanting</s> → I want a new phone.</span></div>`,
+    tasks:[{t:'gap', instr:'Put the verbs in brackets into the Present Simple or the Present Continuous.', items:[
+      {q:'My sister usually ___ (walk) to school, but today she ___ (take) the bus.', a:['walks','is taking|\'s taking']},
+      {q:'Look! The kids ___ (play) football in the rain.', a:['are playing|\'re playing']},
+      {q:'I ___ (not understand) this question. Can you help me?', a:['don\'t understand|do not understand']},
+      {q:'We ___ (meet) Anna at 5 o\'clock tomorrow — it\'s all arranged.', a:['are meeting|\'re meeting']},
+      {q:'___ you ___ (like) your new school?', a:['do','like']},
+      {q:'Water ___ (boil) at 100 °C.', a:['boils']},
+      {q:'Be quiet! Dad ___ (talk) on the phone.', a:['is talking|\'s talking']},
+      {q:'She ___ (want) a new laptop for her birthday.', a:['wants']}
+    ]}]},
+  { title:'Grammar: Comparison of adjectives & adverbs', min:10,
+    intro:'p. 9. Comparing things: bigger, the biggest, as big as, less big…',
+    rule:`<h3>📌 Comparison</h3>
+      <table><tr><th></th><th>Comparative (вищий ступінь)</th><th>Superlative (найвищий)</th></tr>
+      <tr><td>short words</td><td>fast → fast<mark>er</mark> than</td><td>the fast<mark>est</mark></td></tr>
+      <tr><td>long words</td><td><mark>more</mark> difficult than</td><td><mark>the most</mark> difficult</td></tr>
+      <tr><td>irregular</td><td>good/well → <b>better</b>, bad → <b>worse</b>, little → <b>less</b></td><td><b>the best, the worst, the least</b></td></tr></table>
+      <p><b>(not) as … as</b> — (не) такий як: <span class="ex">Pool isn't as boring as chess.</span></p>
+      <p><b>less … than / the least</b> — менш / найменш: <span class="ex">History is less exciting than biology.</span></p>`,
+    tasks:[{t:'gap', instr:'Complete with the correct form of the word in brackets.', items:[
+      {q:'This is one of the ___ (modern) schools in our city.', a:['most modern']},
+      {q:'Kate runs ___ (fast) than her brother.', a:['faster']},
+      {q:'For me, maths is ___ (difficult) than history.', a:['more difficult']},
+      {q:'Yesterday was the ___ (bad) day of my life!', a:['worst']},
+      {q:'My bag is ___ (little) expensive than yours.', a:['less']},
+      {q:'Ben doesn\'t get up as ___ (early) as his sister.', a:['early']},
+      {q:'Olivia did ___ (good) than me in the test.', a:['better']},
+      {q:'Physics is the ___ (little) exciting subject of all for me.', a:['least']}
+    ]}]},
+  { title:'Grammar: Past Simple & used to', min:10,
+    intro:'p. 11. Talking about the past.',
+    rule:`<h3>📌 Past Simple & used to</h3>
+      <table><tr><th>Past Simple</th><th>used to + V</th></tr>
+      <tr><td>Дія відбулася і <b>закінчилась</b> у минулому.<br>+ V-ed / 2-а форма (go → went)<br>− didn't + V<br>? Did … + V?<br><i>yesterday, last week, two days ago, in 2020</i></td>
+      <td><b>Звичка або стан у минулому, якого зараз вже НЕМАЄ.</b><br>+ used to call<br>− didn't use to call<br>? Did you use to call?</td></tr>
+      <tr><td class="ex">Did you use my laptop last night? — Yes, I did.</td><td class="ex">People used to call friends or meet up. (Now they text.)</td></tr></table>`,
+    tasks:[{t:'gap', instr:'Use the Past Simple or used to. (Sometimes both are possible.)', items:[
+      {q:'Yesterday I ___ (go) to the cinema with my friends.', a:['went']},
+      {q:'When I was little, I ___ (be) afraid of the dark, but now I\'m not.', a:['used to be|was']},
+      {q:'We ___ (not / can) find the museum, so we went home.', a:['couldn\'t|could not']},
+      {q:'___ you ___ (watch) the match last night?', a:['did','watch']},
+      {q:'My grandparents ___ (not have) a computer in the past.', a:['didn\'t use to have|did not use to have|didn\'t have|did not have']},
+      {q:'Ten years ago, people ___ (call) friends instead of texting them.', a:['used to call|called']},
+      {q:'Last summer Max ___ (decide) to learn to skateboard.', a:['decided']},
+      {q:'I ___ (send) you a text message an hour ago.', a:['sent']}
+    ]}]},
+  { title:'Grammar: some / any / no / every', min:10,
+    intro:'p. 13. Someone, anything, nowhere, everybody…',
+    rule:`<h3>📌 some / any / no / every + one / body / thing / where</h3>
+      <table><tr><th></th><th>-one / -body (люди)</th><th>-thing (речі)</th><th>-where (місця)</th></tr>
+      <tr><td><b>some</b> (+ речення, пропозиції)</td><td>someone</td><td>something</td><td>somewhere</td></tr>
+      <tr><td><b>any</b> (? і − речення)</td><td>anyone</td><td>anything</td><td>anywhere</td></tr>
+      <tr><td><b>no</b> (значення «ні»)</td><td>no one / nobody</td><td>nothing</td><td>nowhere</td></tr>
+      <tr><td><b>every</b> (усі)</td><td>everyone</td><td>everything</td><td>everywhere</td></tr></table>
+      <div class="warn">⚠️ <b>no-</b> слова вже мають заперечення: <span class="ex">Nobody knows. (НЕ <s>Nobody doesn't know</s>)</span></div>`,
+    tasks:[{t:'mcq', instr:'Choose the correct word.', items:[
+      {q:'I\'m hungry. Is there ___ to eat?', o:['anything','nothing','everything']},
+      {q:'___ knows where she is. It\'s a mystery!', o:['Nobody','Anybody','Everybody']},
+      {q:'I\'ve looked ___ for my keys, but I can\'t find them.', o:['everywhere','anywhere','nowhere']},
+      {q:'There\'s ___ at the door. Can you open it?', o:['someone','anyone','no one']},
+      {q:'We didn\'t go ___ last weekend. We stayed at home.', o:['anywhere','somewhere','nowhere']},
+      {q:'___ in my class has got a smartphone — all 28 students!', o:['Everyone','Anyone','No one']},
+      {q:'There\'s ___ in the fridge. It\'s empty!', o:['nothing','anything','something']},
+      {q:'Would you like ___ to drink?', o:['something','nothing','everywhere']}
+    ]}]},
+  { title:'Reading: My New School', min:12,
+    intro:'Read Daria\'s blog post and do the tasks.',
+    tasks:[
+      {t:'read', title:'My New School', by:'Daria\'s blog · Post #1', html:`
+        <p>Hi everyone! This is my first post from my new school. Last month my family moved to a new city, so now I go to Riverside Boarding School. Students live here during term time and go home at weekends.</p>
+        <p>At my old school, I used to walk to school with my best friend every morning. Now I just walk down the stairs! My new school is bigger than my old one and it has got some amazing facilities: a swimming pool, a drama room and the most modern science lab I've ever seen.</p>
+        <p>The rules here are strict. Everyone has to get to class on time, and we must complete our homework by the deadline. We can't use our phones during lessons — we leave them in a box at the door. At first I felt anxious without my phone, but now I don't mind. I talk to people more.</p>
+        <p>Right now I'm writing this post in the library because it's the quietest place in the school. Next Friday I'm taking part in a school quiz, so I'm revising every evening. I hope I don't fail!</p>
+        <p>I miss my old friends, but I'm looking forward to the holidays because I'll see them again. Nobody here knows me well yet, but someone invited me to the drama club yesterday. Maybe it isn't as hard as I thought!</p>`},
+      {t:'tf', instr:'True or False?', opts:['True','False'], items:[
+        {q:'Daria lives at her school during term time.', a:0},
+        {q:'Daria used to go to her old school by bus.', a:1},
+        {q:'Her new school is smaller than her old one.', a:1},
+        {q:'Students can keep their phones on their desks during lessons.', a:1},
+        {q:'The library is the quietest place in the school.', a:0},
+        {q:'Daria is going to take part in a sports competition.', a:1}
+      ]},
+      {t:'mcq', instr:'Grammar hunt: find the grammar in the text.', items:[
+        {q:'Which sentence shows a PAST HABIT?', o:['I used to walk to school with my best friend.','I\'m writing this post in the library.','Nobody here knows me well yet.']},
+        {q:'Which sentence shows a FUTURE ARRANGEMENT?', o:['Next Friday I\'m taking part in a school quiz.','Students live here during term time.','At first I felt anxious.']},
+        {q:'Find a SUPERLATIVE form.', o:['the quietest','bigger than','as hard as']},
+        {q:'How did Daria feel without her phone at first?', o:['anxious','happy','bored']}
+      ]}
+    ]},
+  { title:'Linking words & wrap-up', min:3,
+    intro:'and, but, so, because, or — p. 27 & the blog post on p. 15.',
+    tasks:[{t:'mcq', instr:'Choose the correct linking word.', items:[
+      {q:'I like maths ___ I don\'t like chemistry.', o:['but','so','or']},
+      {q:'It was raining, ___ we stayed at home.', o:['so','because','or']},
+      {q:'She\'s tired ___ she studied all night.', o:['because','so','and']},
+      {q:'Do you want tea ___ juice?', o:['or','but','so']},
+      {q:'My school is big ___ modern.', o:['and','or','because']}
+    ]}]}
+  ]},
+
+{ cls:'p2', title:'Module 2 · Teen life', pages:'pp. 17–28',
+  topics:['Places of entertainment','so / neither / too / either','Hairstyles','Conditional Type 1 & time clauses','Clothes & order of adjectives','all / both / neither / none / either','Relative clauses','Personality + Reading'],
+  steps:[
+  { title:'Warm-up: Who? What? Why?', min:3,
+    intro:'Remember the stories from Module 2?',
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'Billy B is a…', o:['vlogger','hairdresser','fashion designer']},
+      {q:'Dylan says his sister Meg is bossy because…', o:['she doesn\'t let him have any peace and quiet','she takes his phone','she watches his vlog']},
+      {q:'What did Amy really do at the hairdresser\'s?', o:['She got a trim and put on a wig.','She got a buzz cut.','She got dreadlocks.']},
+      {q:'Where did Alex draw his graffiti design?', o:['at the art gallery','at school','in a shop']},
+      {q:'Teenagers can build new brain connections…', o:['faster than adults','slower than adults','only after 18']}
+    ]}]},
+  { title:'Vocabulary: Places of entertainment', min:8,
+    intro:'pp. 18–19. Where do you go to have fun?',
+    tasks:[
+      {t:'match', instr:'Match the places with the descriptions.', items:[
+        ['theme park','a big park with rides like roller coasters'],
+        ['bowling alley','you roll a heavy ball to knock down pins'],
+        ['theatre','actors perform plays on a stage'],
+        ['concert','a live music performance'],
+        ['museum','you can see old or interesting objects there'],
+        ['cinema','you watch films on a big screen']
+      ]},
+      {t:'mcq', instr:'What do these phrases from Billy B\'s vlog mean?', items:[
+        {q:'“We hang out all the time.”', o:['We spend free time together.','We argue all the time.','We hang our clothes.']},
+        {q:'“Do you get along with your brother?”', o:['Do you have a good relationship with him?','Do you walk with him?','Do you look like him?']},
+        {q:'“Hang in there!”', o:['Don\'t give up!','Go away!','Sit down!']}
+      ]}
+    ]},
+  { title:'Grammar: so / neither / too / either', min:12,
+    intro:'p. 19. How to say “Я теж” and “Я теж ні”.',
+    rule:`<h3>📌 Agreeing: so / neither / too / either</h3>
+      <table><tr><th></th><th>Я теж 👍 (на ствердження)</th><th>Я теж ні 👎 (на заперечення)</th></tr>
+      <tr><td>Short form</td><td><b>So</b> + допоміжне + I<br><span class="ex">A: I want to go. — B: So do I.</span></td><td><b>Neither</b> + допоміжне + I<br><span class="ex">A: I've never been there. — B: Neither have I.</span></td></tr>
+      <tr><td>At the end</td><td>I + допоміжне + <b>too</b><br><span class="ex">I do too.</span></td><td>I + допоміжне + n't + <b>either</b><br><span class="ex">I haven't either.</span></td></tr></table>
+      <div class="warn">⚠️ Допоміжне дієслово (auxiliary verb) — того ж часу, що в першому реченні: <b>am/is/are · do/does/did · have/has · can · will</b>.</div>`,
+    tasks:[
+      {t:'gap', instr:'Complete with the correct auxiliary verb.', items:[
+        {q:'A: I love pizza. — B: So ___ I.', a:['do']},
+        {q:'A: I\'m not tired. — B: Neither ___ I.', a:['am']},
+        {q:'A: Tom can\'t swim. — B: Neither ___ Kate.', a:['can']},
+        {q:'A: I went to the theatre last week. — B: So ___ I.', a:['did']},
+        {q:'A: I haven\'t seen that film. — B: I ___ either.', a:['haven\'t|have not']},
+        {q:'A: My sister has got a cat. — B: My brother ___ too.', a:['has']},
+        {q:'A: We don\'t like horror films. — B: Neither ___ we.', a:['do']},
+        {q:'A: I\'ll go to the concert. — B: I ___ too.', a:['will']}
+      ]},
+      {t:'mcq', instr:'Choose the correct reply.', items:[
+        {q:'A: I\'ve never been to a theme park.', o:['Neither have I.','So have I.','I have too.']},
+        {q:'A: Wayne never goes to the theatre.', o:['Neither does Donna.','So does Donna.','Donna doesn\'t too.']},
+        {q:'A: I play the guitar in a band.', o:['So do I.','Neither do I.','I don\'t either.']}
+      ]}
+    ]},
+  { title:'Vocabulary: Hairstyles', min:6,
+    intro:'p. 20. Amy\'s “new look”.',
+    tasks:[{t:'match', instr:'Match the hairstyles with the descriptions.', items:[
+      ['buzz cut','very short hair cut with a machine'],
+      ['bob','short hair, the same length all around'],
+      ['ponytail','long hair tied back'],
+      ['dreadlocks','hair in long, thick, twisted pieces'],
+      ['perm','curly hair made at the hairdresser\'s'],
+      ['extensions','extra hair added to make it longer'],
+      ['highlights','some strands of hair are lighter'],
+      ['trim','a short cut that removes only the ends']
+    ]}]},
+  { title:'Grammar: Conditional Type 1 & time clauses', min:12,
+    intro:'p. 21. If you get a buzz cut, you\'ll look terrible!',
+    rule:`<h3>📌 Conditional Sentences Type 1 (реальна умова в майбутньому)</h3>
+      <table><tr><th>If-частина</th><th>Головна частина</th></tr>
+      <tr><td><b>If</b> + Present Simple</td><td>will / can / may / must + V &nbsp;або&nbsp; наказ (Go!)</td></tr>
+      <tr><td class="ex">If you get extensions,</td><td class="ex">you will have long hair.</td></tr></table>
+      <p><b>unless = if not</b>: <span class="ex">Unless you drive me, I'll be late. = If you don't drive me, I'll be late.</span></p>
+      <h3 style="margin-top:12px">📌 Time clauses (підрядні часу)</h3>
+      <p>Після <b>when, before, after, until, as soon as</b> — <b>Present Simple</b>, навіть якщо мова про майбутнє!</p>
+      <p class="ex">When Karen arrives, we'll order pizza. (НЕ <s>When Karen will arrive</s>)</p>`,
+    tasks:[
+      {t:'gap', instr:'Put the verbs in brackets into the correct form.', items:[
+        {q:'If you ___ (get) a buzz cut, you\'ll look completely different.', a:['get']},
+        {q:'If it ___ (not rain), we\'ll go to the theme park.', a:['doesn\'t rain|does not rain']},
+        {q:'I ___ (call) you as soon as I arrive.', a:['will call|\'ll call']},
+        {q:'We\'ll wait here until the bus ___ (come).', a:['comes']},
+        {q:'Unless you hurry, you ___ (miss) the train.', a:['will miss|\'ll miss']},
+        {q:'When Kevin ___ (see) this mess, he\'ll be very angry.', a:['sees']},
+        {q:'If you need help, ___ (ask) me!', a:['ask']},
+        {q:'She ___ (not buy) the jacket if it\'s too expensive.', a:['won\'t buy|will not buy']}
+      ]},
+      {t:'mcq', instr:'Choose the correct meaning.', items:[
+        {q:'“Unless you study, you\'ll fail the test.” = ', o:['If you don\'t study, you\'ll fail.','If you study, you\'ll fail.','When you study, you\'ll fail.']}
+      ]}
+    ]},
+  { title:'Vocabulary: Clothes & order of adjectives', min:10,
+    intro:'p. 23. Materials, patterns, styles — and the right order of adjectives.',
+    rule:`<h3>📌 Order of adjectives (порядок прикметників)</h3>
+      <table><tr><th>number</th><th>opinion</th><th>colour</th><th>design</th><th>material</th><th>NOUN</th></tr>
+      <tr><td>two</td><td>nice</td><td>white</td><td>striped</td><td>cotton</td><td>T-shirts</td></tr></table>
+      <p><b>Materials:</b> denim, leather, cotton, silk, woollen · <b>Designs:</b> striped, checked, spotted, sparkly, torn · <b>Styles:</b> baggy, tight, flared</p>`,
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'A jacket made of animal skin is a ___ jacket.', o:['leather','silk','denim']},
+      {q:'A shirt with lines on it is a ___ shirt.', o:['striped','checked','spotted']},
+      {q:'Jeans with holes in them are ___ jeans.', o:['torn','flared','tight']},
+      {q:'Very loose, big jeans are ___ jeans.', o:['baggy','tight','flared']},
+      {q:'A warm hat made of wool is a ___ hat.', o:['woollen','cotton','leather']},
+      {q:'Choose the correct order:', o:['two nice white striped cotton T-shirts','two white nice cotton striped T-shirts','two cotton striped nice white T-shirts']},
+      {q:'Choose the correct order:', o:['a cool black leather jacket','a black leather cool jacket','a leather cool black jacket']},
+      {q:'Choose the correct order:', o:['a beautiful blue silk scarf','a silk blue beautiful scarf','a blue beautiful silk scarf']}
+    ]}]},
+  { title:'Grammar: all / both / neither / none / either', min:8,
+    intro:'p. 23.',
+    rule:`<h3>📌 Про ДВОХ і про БАГАТЬОХ</h3>
+      <table><tr><th>Про двох (2)</th><th>Про трьох і більше (3+)</th></tr>
+      <tr><td><b>both</b> — обидва<br><b>either</b> — будь-який з двох<br><b>neither</b> — жоден з двох (дієслово стверджувальне!)</td>
+      <td><b>all</b> — усі<br><b>none</b> — жоден</td></tr></table>
+      <p class="ex">I liked both jumpers, but neither of them fitted me, so I didn't buy either.</p>`,
+    tasks:[{t:'mcq', instr:'Choose the correct word.', items:[
+      {q:'I have two brothers. ___ of them play football.', o:['Both','All','Neither']},
+      {q:'___ of my parents likes tea, so they drink coffee.', o:['Neither','None','Both']},
+      {q:'I\'ve got five T-shirts, but ___ of them is clean!', o:['none','neither','both']},
+      {q:'A: The blue scarf or the purple one? — B: I don\'t mind. ___ scarf is fine.', o:['Either','Neither','All']},
+      {q:'___ of the students in my class have got phones.', o:['All','Both','Either']},
+      {q:'I tried on two jumpers, but ___ of them fitted me.', o:['neither','none','either']}
+    ]}]},
+  { title:'Vocabulary: think, imagine, wonder…', min:5,
+    intro:'p. 25. think · imagine · wonder · understand · realise · recognise',
+    tasks:[{t:'mcq', instr:'Choose the correct verb.', items:[
+      {q:'I can\'t ___ life without the Internet.', o:['imagine','recognise','realise']},
+      {q:'I didn\'t ___ you! Have you changed your hairstyle?', o:['recognise','imagine','wonder']},
+      {q:'I ___ what my life will be like in ten years.', o:['wonder','recognise','understand']},
+      {q:'Sorry, I don\'t ___ this word. What does it mean?', o:['understand','wonder','imagine']},
+      {q:'I didn\'t ___ it was so late! I must go.', o:['realise','recognise','imagine']},
+      {q:'I don\'t ___ she likes the book very much.', o:['think','wonder','recognise']}
+    ]}]},
+  { title:'Grammar: Relative clauses', min:10,
+    intro:'p. 25. who, which, that, whose, where.',
+    rule:`<h3>📌 Relative clauses (підрядні означальні)</h3>
+      <table><tr><th>Слово</th><th>Для чого</th><th>Приклад</th></tr>
+      <tr><td><b>who / that</b></td><td>люди</td><td class="ex">The person who I interviewed is a writer.</td></tr>
+      <tr><td><b>which / that</b></td><td>речі, тварини</td><td class="ex">This is a book which includes information about the brain.</td></tr>
+      <tr><td><b>whose</b></td><td>чий</td><td class="ex">Mike, whose brother plays tennis, is my friend.</td></tr>
+      <tr><td><b>where</b></td><td>місце</td><td class="ex">the campsite where we're staying</td></tr></table>
+      <p><b>Defining</b> (без ком) — важлива інформація, без неї незрозуміло, про кого мова. Можна <b>that</b>.</p>
+      <p><b>Non-defining</b> (з комами) — додаткова інформація. <b>That НЕ можна!</b> <span class="ex">Albert Einstein, who was born in 1879, was a famous scientist.</span></p>`,
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'The girl ___ sits next to me is from Lviv.', o:['who','which','where']},
+      {q:'This is the café ___ we usually meet.', o:['where','which','who']},
+      {q:'Mike, ___ brother is a tennis player, is my best friend.', o:['whose','who','which']},
+      {q:'I can\'t find the book ___ Lisa lent me.', o:['that','who','where']},
+      {q:'Kyiv, ___ is the capital of Ukraine, is a huge city.', o:['which','that','where']},
+      {q:'My grandma, ___ is 80, still rides a bike.', o:['who','that','which']},
+      {q:'Which sentence NEEDS commas?', o:['Albert Einstein who was born in 1879 was a famous scientist.','The man who lives next door is a doctor.','The book that I\'m reading is great.']},
+      {q:'In which sentence can you use THAT?', o:['The boy ___ I met yesterday is funny.','My mum, ___ is a doctor, works a lot.','Paris, ___ is in France, is beautiful.']}
+    ]}]},
+  { title:'Vocabulary: Personality', min:6,
+    intro:'p. 26. What are your friends like?',
+    tasks:[{t:'match', instr:'Match the adjectives with their meanings.', items:[
+      ['quick-tempered','becomes angry easily and without a good reason'],
+      ['confident','feels sure about what he/she can do'],
+      ['stubborn','doesn\'t change his/her opinion easily'],
+      ['kind','helpful and friendly'],
+      ['easy-going','relaxed and happy, doesn\'t worry'],
+      ['bossy','always tells other people what to do'],
+      ['shy','nervous about talking to new people'],
+      ['outgoing','friendly and loves meeting people']
+    ]}]},
+  { title:'Reading: Style Talk', min:10,
+    intro:'Three teenagers answer one question. Read and do the tasks.',
+    tasks:[
+      {t:'read', title:'Style Talk: Do clothes say who you are?', by:'Teen Magazine · Readers\' answers', html:`
+        <p><span class="who">Mia, 14:</span> For me, clothes are a way to show my personality. I'm outgoing and confident, so I love bright colours and sparkly trainers. Last month I dyed my hair pink. My mum wasn't happy at first, but now she likes it. If I get bored of it, I'll just change it again!</p>
+        <p><span class="who">Taras, 15:</span> I'm quite easy-going about fashion. I usually wear baggy jeans and a cotton T-shirt — whatever is comfortable. My older brother, who works at a clothes shop, always tells me what's in fashion, but I don't listen. Neither does my best friend! We both think comfort is more important than style.</p>
+        <p><span class="who">Lily, 13:</span> I used to copy the outfits I saw online, but it was expensive and none of them really felt like “me”. Now I buy second-hand clothes at a market where you can find unique things. My favourite is a checked woollen coat that cost only five euros. I can't imagine shopping anywhere else now.</p>`},
+      {t:'tf', instr:'True, False or Not Mentioned?', opts:['True','False','Not Mentioned'], items:[
+        {q:'Mia\'s mum liked her pink hair immediately.', a:1},
+        {q:'Mia will change her hair colour if she gets bored of it.', a:0},
+        {q:'Taras\'s brother works at a clothes shop.', a:0},
+        {q:'Taras buys most of his clothes online.', a:2},
+        {q:'Lily still copies outfits from the Internet.', a:1},
+        {q:'Lily\'s favourite coat was cheap.', a:0}
+      ]},
+      {t:'mcq', instr:'Grammar hunt.', items:[
+        {q:'Find a NON-DEFINING relative clause.', o:['My older brother, who works at a clothes shop, …','a market where you can find unique things','a coat that cost only five euros']},
+        {q:'“If I get bored of it, I\'ll just change it again.” This is…', o:['Conditional Type 1','Past Simple','Present Continuous']},
+        {q:'“Neither does my best friend!” means…', o:['My best friend doesn\'t listen either.','My best friend listens.','My best friend works at a shop.']}
+      ]}
+    ]}
+  ]},
+
+{ cls:'p3', title:'Module 3 · My lifestyle', pages:'pp. 29–38',
+  topics:['Collocations & phrasal verbs pick up / take off','Present Perfect','Present Perfect vs Past Simple','Present Perfect Continuous, for / since','Sports & creativity','Prepositions','Reading','🏆 Mock test (12 points)'],
+  steps:[
+  { title:'Warm-up: Module 3 stories', min:3,
+    intro:'Let\'s remember the tennis match, Max\'s diary and Jim\'s email.',
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'Who won the tennis match?', o:['Bill and Stu','Liv and Amy','Nobody']},
+      {q:'Had Amy played tennis before?', o:['No, she had only watched it on TV.','Yes, many times.','Yes, once.']},
+      {q:'Max was an exchange student in…', o:['Argentina','Italy','Spain']},
+      {q:'Pato is a mix of…', o:['polo and basketball','football and tennis','hockey and volleyball']},
+      {q:'Jim plays water polo for…', o:['the Oakland Otters','the Dartford Dolphins','his school only']}
+    ]}]},
+  { title:'Vocabulary: Collocations & phrasal verbs', min:8,
+    intro:'pp. 31, 33. join / try / learn / watch / meet / go to · pick up · take off',
+    rule:`<h3>📌 Phrasal verbs</h3>
+      <table><tr><th>Phrasal verb</th><th>Meaning</th></tr>
+      <tr><td><b>pick up</b> (someone)</td><td>go and get someone who is waiting — <i>забрати когось</i></td></tr>
+      <tr><td><b>pick up</b> (something)</td><td>lift from a lower place — <i>підняти</i></td></tr>
+      <tr><td><b>take off</b> (plane)</td><td>leave the ground — <i>злетіти</i></td></tr>
+      <tr><td><b>take off</b> (clothes)</td><td>remove — <i>зняти (одяг)</i></td></tr></table>`,
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'I want to ___ the school football team.', o:['join','meet','watch']},
+      {q:'Let\'s ___ a new dish tonight!', o:['try','join','meet']},
+      {q:'My dream is to ___ Spanish.', o:['learn','try','go to']},
+      {q:'We ___ a live performance at the theatre.', o:['watched','joined','learnt']},
+      {q:'At summer camp you can ___ someone new.', o:['meet','learn','join']},
+      {q:'Let\'s ___ the new art gallery on Saturday.', o:['go to','try','meet']},
+      {q:'Can you ___ from the station at six?', o:['pick me up','take me off','pick me off']},
+      {q:'The plane ___ at 11 a.m.', o:['took off','picked up','took up']},
+      {q:'It\'s hot in here. ___ your jumper!', o:['Take off','Pick up','Take up']},
+      {q:'You\'ve dropped your pen. ___!', o:['Pick it up','Take it off','Pick up it']}
+    ]}]},
+  { title:'Grammar: Present Perfect Simple', min:12,
+    intro:'p. 31. Have you ever…?',
+    rule:`<h3>📌 Present Perfect Simple: have / has + V3 (3-я форма)</h3>
+      <p>Коли <b>важливий результат зараз</b> або <b>досвід</b> (чи робив коли-небудь), а не точний час.</p>
+      <table><tr><th>+</th><th>−</th><th>?</th></tr>
+      <tr><td>I <b>have tried</b> it twice.</td><td>He <b>hasn't been</b> to Ireland.</td><td><b>Have</b> you ever <b>tried</b> water skiing?</td></tr></table>
+      <p>Слова-підказки: <b>ever, never, just, already, yet</b> (в кінці ? і −), <b>before, twice, so far</b></p>
+      <div class="warn">⚠️ <b>has gone to</b> Italy — поїхала і <b>ще там</b>. &nbsp;·&nbsp; <b>has been to</b> Italy — була там і <b>вже повернулась</b>.</div>`,
+    tasks:[
+      {t:'gap', instr:'Use the Present Perfect Simple.', items:[
+        {q:'___ you ever ___ (try) Japanese food?', a:['have','tried']},
+        {q:'I ___ never ___ (be) to London.', a:['have','been']},
+        {q:'She ___ just ___ (finish) her homework.', a:['has','finished']},
+        {q:'We ___ (not see) that film yet.', a:['haven\'t seen|have not seen']},
+        {q:'Has Tom ___ (play) hockey before?', a:['played']},
+        {q:'I ___ already ___ (read) this book twice.', a:['have','read']}
+      ]},
+      {t:'mcq', instr:'been, gone, or something else?', items:[
+        {q:'Thelma isn\'t here. She has ___ to Italy.', o:['gone','been','went']},
+        {q:'I have ___ to Paris three times. I loved it!', o:['been','gone','go']},
+        {q:'Have you finished that computer game ___?', o:['yet','already','ever']},
+        {q:'I have ___ played hockey, but I\'d like to try it.', o:['never','ever','yet']}
+      ]}
+    ]},
+  { title:'Grammar: Present Perfect vs Past Simple', min:12,
+    intro:'p. 33. “I\'ve tried Mexican food many times” vs “I tried tacos yesterday”.',
+    rule:`<h3>📌 Present Perfect vs Past Simple</h3>
+      <table><tr><th>Present Perfect</th><th>Past Simple</th></tr>
+      <tr><td>Час <b>НЕ</b> вказаний або ще не закінчився.<br><i>ever, never, just, already, yet, so far, this week</i></td>
+      <td>Є <b>конкретний</b> час у минулому.<br><i>yesterday, last week, two days ago, in 2017, when I was…</i></td></tr>
+      <tr><td class="ex">I've tried Mexican food many times.</td><td class="ex">I tried tacos yesterday.</td></tr></table>`,
+    tasks:[{t:'gap', instr:'Use the Present Perfect Simple or the Past Simple.', items:[
+      {q:'I ___ (try) tacos yesterday for the first time.', a:['tried']},
+      {q:'___ you ___ (meet) the exchange students yet?', a:['have','met']},
+      {q:'We ___ (show) them round the school two days ago.', a:['showed']},
+      {q:'I ___ (be) to Spain twice.', a:['have been|\'ve been']},
+      {q:'___ you ___ (call) Kelly last night?', a:['did','call']},
+      {q:'She ___ (not answer) the phone yesterday.', a:['didn\'t answer|did not answer']},
+      {q:'My cousin ___ never ___ (visit) Lviv.', a:['has','visited']},
+      {q:'Max ___ (go) to Argentina last March.', a:['went']}
+    ]}]},
+  { title:'Grammar: Present Perfect Continuous · for / since', min:12,
+    intro:'p. 35. How long have you been doing it?',
+    rule:`<h3>📌 Present Perfect Continuous: have / has + been + V-ing</h3>
+      <p>Дія <b>почалась у минулому і триває досі</b> (питання <b>How long…?</b>), або щойно закінчилась і видно результат (<i>She's tired because she has been studying all day.</i>)</p>
+      <table><tr><th>for (протягом)</th><th>since (з якогось моменту)</th></tr>
+      <tr><td>for eight months, for 3 hours, for years</td><td>since April, since 2019, since I finished school</td></tr></table>
+      <table><tr><th>Present Perfect Simple → скільки зроблено</th><th>Present Perfect Continuous → як довго триває</th></tr>
+      <tr><td class="ex">He has sent ten emails so far.</td><td class="ex">Tom has been sending emails since 10 a.m.</td></tr></table>`,
+    tasks:[{t:'mcq', instr:'Choose the correct answer.', items:[
+      {q:'I have been learning English ___ six years.', o:['for','since','from']},
+      {q:'They have been living here ___ 2019.', o:['since','for','in']},
+      {q:'Mr Smith has ___ English in this school since 1995.', o:['been teaching','teaching','teached']},
+      {q:'She\'s tired because she ___ all day.', o:['has been studying','studies','is study']},
+      {q:'Tom has ___ ten emails so far.', o:['sent','been sending','send']},
+      {q:'How long ___ you been playing the guitar?', o:['have','has','did']},
+      {q:'I\'ve had this phone ___ my birthday.', o:['since','for','during']},
+      {q:'We have been waiting ___ two hours!', o:['for','since','at']},
+      {q:'I ___ three books this month.', o:['have read','have been reading','am read']},
+      {q:'Trevor has been drawing ___ he was very young.', o:['since','for','when']}
+    ]}]},
+  { title:'Vocabulary: Sports & creativity', min:8,
+    intro:'pp. 34, 38. Sports, places and equipment.',
+    tasks:[{t:'mcq', instr:'Choose the correct word.', items:[
+      {q:'You play tennis on a ___.', o:['court','pitch','pool']},
+      {q:'You play water polo in a ___.', o:['pool','court','pitch']},
+      {q:'Football is played on a ___.', o:['pitch','court','pool']},
+      {q:'In hockey you hit the ball with a ___.', o:['stick','racket','net']},
+      {q:'In tennis you hit the ball with a ___.', o:['racket','stick','goal']},
+      {q:'Volleyball players wear ___ to protect their knees.', o:['knee pads','goggles','shin pads']},
+      {q:'Swimmers wear ___ to protect their eyes.', o:['goggles','boots','knee pads']},
+      {q:'Can you ___ a musical instrument?', o:['play','make','have']},
+      {q:'I want to ___ a video about my hobby.', o:['make','play','write']}
+    ]}]},
+  { title:'Grammar: Prepositions of time, place & movement', min:10,
+    intro:'p. 37.',
+    rule:`<h3>📌 Prepositions</h3>
+      <table><tr><th>Time</th><th>Place</th><th>Movement</th></tr>
+      <tr><td><b>at</b> 5 o'clock · <b>on</b> Monday, on 30 March · <b>in</b> July, in 2017, in the morning · during, for, since, until, before, after, by the time</td>
+      <td>in, on, at, under, behind, in front of, next to, opposite, between, near</td>
+      <td>to, towards, into, out of, up, down, through, across, along, from, around, over, past</td></tr></table>`,
+    tasks:[{t:'mcq', instr:'Choose the correct preposition.', items:[
+      {q:'___ the morning, I looked out of the window.', o:['In','On','At']},
+      {q:'Kevin moved to Canada ___ 2017.', o:['in','on','at']},
+      {q:'We\'re leaving ___ 30 March.', o:['on','in','at']},
+      {q:'The lesson starts ___ 9 o\'clock.', o:['at','on','in']},
+      {q:'He usually walks ___ his office every day.', o:['to','in','at']},
+      {q:'The rat ran ___ the garden and into the house.', o:['across','on','at']},
+      {q:'She jumped ___ the swimming pool.', o:['into','at','out of']},
+      {q:'The bank is ___ the café and the shop.', o:['between','among','along']},
+      {q:'I fell asleep ___ the film.', o:['during','since','for']},
+      {q:'A dog was coming ___ me, so I turned around and ran!', o:['towards','into','over']}
+    ]}]},
+  { title:'Reading: An email from Spain', min:10,
+    intro:'Kate is an exchange student. Read her email and do the tasks.',
+    tasks:[
+      {t:'read', title:'Hi Sofia!', by:'From: Kate · Subject: News from Valencia', html:`
+        <p>Hi Sofia,</p>
+        <p>How are you? Sorry I haven't written for a while — life in Valencia has been really busy! I've been staying with my host family for three weeks now, and I love it here.</p>
+        <p>The Garcías are amazing. On my first day, they took me to a seafood restaurant where I tried paella for the first time. It was delicious! I've eaten it four times since then.</p>
+        <p>School is harder than I expected. All the lessons are in Spanish, so at first I couldn't understand much. But I've been studying hard every evening, and my Spanish is getting better. Last week I even answered a question in history class!</p>
+        <p>I've also joined the school volleyball team. We train on the beach twice a week. I've never played beach volleyball before, but the coach says I'm a fast learner. On Saturday we have our first match, so wish me luck!</p>
+        <p>Have you started your guitar lessons yet? Write back and tell me everything.</p>
+        <p>Love,<br>Kate</p>`},
+      {t:'tf', instr:'True or False?', opts:['True','False'], items:[
+        {q:'Kate has been in Valencia for three weeks.', a:0},
+        {q:'Kate first tried paella at her host family\'s house.', a:1},
+        {q:'Kate understood everything at school from the first day.', a:1},
+        {q:'Kate answered a question in history class last week.', a:0},
+        {q:'Kate had played beach volleyball before.', a:1},
+        {q:'Kate\'s team has already played its first match.', a:1}
+      ]},
+      {t:'mcq', instr:'Grammar hunt.', items:[
+        {q:'Why did Kate write the email?', o:['to give her friend news','to ask for help with Spanish','to invite Sofia to Spain']},
+        {q:'“I\'ve been staying with my host family for three weeks.” Which tense?', o:['Present Perfect Continuous','Past Simple','Present Simple']},
+        {q:'Which sentence is in the Past Simple?', o:['Last week I even answered a question.','I\'ve joined the volleyball team.','I\'ve never played beach volleyball.']}
+      ]}
+    ]},
+  { title:'🏆 Mock test: Modules 1–3', min:15, exam:true,
+    intro:'Rehearsal for the director\'s test! 24 questions from all three modules. Choose your answers, then press “Finish”. Each correct answer = 0.5 points. Maximum — 12.',
+    tasks:[{t:'exam', items:[
+      {q:'She usually ___ to school, but today she\'s taking a taxi.', o:['walks','is walking','walk']},
+      {q:'I ___ this song. It\'s great!', o:['love','am loving','loves']},
+      {q:'My brother is ___ than me.', o:['taller','more tall','the tallest']},
+      {q:'This is the ___ film I\'ve ever seen!', o:['best','better','goodest']},
+      {q:'When I was five, I ___ be afraid of dogs.', o:['used to','use to','was used']},
+      {q:'I can\'t find my keys ___.', o:['anywhere','somewhere','nowhere']},
+      {q:'You need to ___ for the exam if you want to pass it.', o:['revise','attend','miss']},
+      {q:'I\'m looking forward ___ the holidays.', o:['to','for','at']},
+      {q:'A: I don\'t like chess. — B: ___ do I.', o:['Neither','So','Either']},
+      {q:'A: I\'ve been to Paris. — B: ___ I.', o:['So have','So did','Neither have']},
+      {q:'If it ___ tomorrow, we\'ll stay at home.', o:['rains','will rain','rained']},
+      {q:'I\'ll call you as soon as I ___ home.', o:['get','will get','got']},
+      {q:'___ you leave now, you\'ll be late.', o:['Unless','If','When']},
+      {q:'I have two sisters. ___ of them like dancing.', o:['Both','All','Either']},
+      {q:'That\'s the boy ___ dad is a pilot.', o:['whose','who','which']},
+      {q:'Choose the correct order:', o:['a cool black leather jacket','a black leather cool jacket','a leather cool black jacket']},
+      {q:'Rita gets angry very easily. She\'s ___.', o:['quick-tempered','easy-going','confident']},
+      {q:'Have you ___ been to a theme park?', o:['ever','yet','already']},
+      {q:'Dad isn\'t at home. He\'s ___ to the shop.', o:['gone','been','went']},
+      {q:'I ___ my homework two hours ago.', o:['did','have done','have been doing']},
+      {q:'We have been friends ___ 2020.', o:['since','for','from']},
+      {q:'She ___ the piano for five years.', o:['has been playing','plays','is playing']},
+      {q:'The plane took ___ at 7 a.m.', o:['off','up','on']},
+      {q:'We met ___ Monday ___ the morning.', o:['on … in','in … on','at … in']}
+    ]}]}
+  ]}
+];
+
+/* =================== HELPERS =================== */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hash(s){let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,key){const r=rng(hash(key));const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const norm = s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').replace(/[.!?,]+$/,'').trim();
+
+/* progress: key "p-s" -> {score,total} */
+let progress = {};
+try{progress = JSON.parse(localStorage.getItem('fb8review')||'{}')}catch(e){progress={}}
+function save(){try{localStorage.setItem('fb8review',JSON.stringify(progress))}catch(e){}}
+
+let state = {pair:null, step:0};
+let timer = {left:0, run:false, id:null};
+
+/* =================== HOME =================== */
+function renderHome(){
+  stopTimer();
+  document.body.className='';
+  const cards = DATA.map((p,i)=>{
+    const done = p.steps.filter((s,j)=>progress[i+'-'+j]).length;
+    const pct = Math.round(done/p.steps.length*100);
+    return `<button class="paircard ${p.cls}" onclick="openPair(${i})">
+      <div class="num">0${i+1}</div>
+      <div class="pages">Пара ${i+1} · 90 хв · ${p.pages}</div>
+      <h2>${p.title}</h2>
+      <ul>${p.topics.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span class="go">${done? 'Continue →' : 'Start →'}</span>
+    </button>`}).join('');
+  $('#root').innerHTML = `<div class="home">
+    <span class="badge">Full Blast Plus 8 · Big Review</span>
+    <h1>Modules 1–3:<br><span>let's revise everything!</span></h1>
+    <p class="lead">Grammar, vocabulary, reading and exercises from pages 5–38. Three lessons — and a mock test to get ready for the director's test.</p>
+    <div class="pairs">${cards}</div>
+    <div class="howto"><b>How it works:</b> choose a lesson → go step by step (the list is on the left). Each step has a rule and exercises that check themselves. Green = correct ✅, red = try to understand why ❌. The final mock test is at the end of Lesson 3.</div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+function openPair(i){state={pair:i,step:0};
+  // open first unfinished step
+  const p=DATA[i]; const k=p.steps.findIndex((s,j)=>!progress[i+'-'+j]); state.step=k<0?0:k;
+  renderLesson();}
+
+/* =================== LESSON =================== */
+function renderLesson(){
+  const p = DATA[state.pair], s = p.steps[state.step];
+  document.body.className = p.cls;
+  const list = p.steps.map((st,j)=>`<li class="${progress[state.pair+'-'+j]?'done':''}">
+      <button class="${j===state.step?'on':''}" onclick="goStep(${j})">
+        <span class="dot">${progress[state.pair+'-'+j]?'✓':j+1}</span><span>${esc(st.title)}</span><span class="min">${st.min}′</span>
+      </button></li>`).join('');
+  const total = p.steps.reduce((a,b)=>a+b.min,0);
+  const tasks = s.tasks.map((t,ti)=>renderTask(t,ti)).join('');
+  $('#root').innerHTML = `<div class="app">
+    <aside>
+      <button class="back" onclick="renderHome()">← All lessons</button>
+      <h2>Lesson ${state.pair+1}</h2>
+      <div class="sub">${p.title} · ${p.pages}</div>
+      <ul class="steps">${list}</ul>
+      <div class="total">⏱ Разом: ${total} хв</div>
+    </aside>
+    <main>
+      <div class="stephead">
+        <div><div class="kicker">Step ${state.step+1} of ${p.steps.length} · ${s.min} min</div><h1>${s.title}</h1></div>
+        <div class="timer"><span class="t" id="tt">${fmt(s.min*60)}</span>
+          <button id="tbtn" onclick="toggleTimer()">▶ Start</button>
+          <button class="ghost" onclick="resetTimer()">↺</button></div>
+      </div>
+      <p class="intro">${s.intro||''}</p>
+      ${s.rule?`<div class="rule">${s.rule}</div>`:''}
+      ${tasks}
+      <div class="nav">
+        ${state.step>0?`<button class="btn ghost" onclick="goStep(${state.step-1})">← Back</button>`:'<span></span>'}
+        ${state.step<p.steps.length-1?`<button class="btn" onclick="goStep(${state.step+1})">Next step →</button>`:
+          (state.pair<2?`<button class="btn" onclick="openPair(${state.pair+1})">Lesson ${state.pair+2} →</button>`:`<button class="btn" onclick="renderHome()">🏁 Finish</button>`)}
+      </div>
+    </main></div>`;
+  stopTimer(); timer.left = s.min*60;
+  bindTasks();
+  window.scrollTo(0,0);
+}
+function goStep(j){state.step=j;renderLesson()}
+
+let num=0;
+function renderTask(t,ti){
+  const key = `${state.pair}-${state.step}-${ti}`;
+  if(t.t==='read') return `<div class="reading"><h3>${t.title}</h3><div class="by">${t.by}</div>${t.html}</div>`;
+  if(t.t==='tip') return `<div class="tip">${t.html}</div>`;
+  const n = DATA[state.pair].steps[state.step].tasks.slice(0,ti+1).filter(x=>!['read','tip'].includes(x.t)).length;
+  const head = t.t==='exam'?'':`<p class="ins"><span class="n">${n}</span>${t.instr}</p>`;
+  let body='', actions='';
+  if(t.t==='mcq'||t.t==='tf'){
+    body = t.items.map((it,qi)=>{
+      const opts = t.t==='tf'? t.opts.map((o,oi)=>({o,ok:oi===it.a})) : shuffle(it.o.map((o,oi)=>({o,ok:oi===0})), key+qi);
+      return `<div class="q" data-q="${qi}"><div class="qt"><span class="i">${qi+1}.</span>${esc(it.q)}</div>
+        <div class="opts">${opts.map(x=>`<button class="opt" data-ok="${x.ok?1:0}">${esc(x.o)}</button>`).join('')}</div></div>`}).join('');
+    actions = `<div class="actions"><span class="score" data-score>0 / ${t.items.length}</span><button class="btn ghost" data-act="show">👁 Show answers</button><button class="btn ghost" data-act="reset">↺ Again</button></div>`;
+  }
+  if(t.t==='exam'){
+    body = `<div class="namebox"><b>Your name:</b><input id="sname" placeholder="Name and surname"></div>` +
+      t.items.map((it,qi)=>{
+      const opts = shuffle(it.o.map((o,oi)=>({o,ok:oi===0})), key+qi);
+      return `<div class="q" data-q="${qi}"><div class="qt"><span class="i">${qi+1}.</span>${esc(it.q)}</div>
+        <div class="opts">${opts.map(x=>`<button class="opt" data-ok="${x.ok?1:0}">${esc(x.o)}</button>`).join('')}</div></div>`}).join('');
+    actions = `<div class="actions"><button class="btn" data-act="finish">✅ Finish the test</button><button class="btn ghost" data-act="reset">↺ Start again</button></div><div data-result></div>`;
+  }
+  if(t.t==='gap'){
+    body = t.items.map((it,qi)=>{
+      const parts = it.q.split('___'); let h='';
+      parts.forEach((pt,pi)=>{h+=esc(pt); if(pi<parts.length-1) h+=`<input data-g="${pi}" autocomplete="off" spellcheck="false" size="${Math.max(8,it.a[pi].split('|')[0].length+2)}">`;});
+      return `<div class="q gapq" data-q="${qi}"><span class="qt"><span class="i">${qi+1}.</span></span>${h}</div>`}).join('');
+    actions = `<div class="actions"><button class="btn" data-act="check">✔ Check</button><span class="score" data-score style="display:none"></span><button class="btn ghost" data-act="show">👁 Show answers</button><button class="btn ghost" data-act="reset">↺ Again</button></div>`;
+  }
+  if(t.t==='match'){
+    const rights = shuffle(t.items.map(x=>x[1]), key);
+    body = t.items.map((it,qi)=>`<div class="mrow" data-q="${qi}"><div class="l">${esc(it[0])}</div>
+      <select><option value="">— choose —</option>${rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join('');
+    actions = `<div class="actions"><button class="btn" data-act="check">✔ Check</button><span class="score" data-score style="display:none"></span><button class="btn ghost" data-act="show">👁 Show answers</button><button class="btn ghost" data-act="reset">↺ Again</button></div>`;
+  }
+  return `<div class="task" data-task="${ti}">${head}${body}${actions}</div>`;
+}
+
+/* ---------- interaction ---------- */
+function bindTasks(){
+  const s = DATA[state.pair].steps[state.step];
+  document.querySelectorAll('.task').forEach(el=>{
+    const ti = +el.dataset.task, t = s.tasks[ti];
+    el.results = {};
+    if(t.t==='mcq'||t.t==='tf'){
+      el.querySelectorAll('.q').forEach(q=>{
+        q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+          if(q.dataset.done) return;
+          q.dataset.done=1;
+          const ok = b.dataset.ok==='1';
+          b.classList.add(ok?'ok':'bad');
+          if(!ok) q.querySelector('[data-ok="1"]').classList.add('ok');
+          q.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          el.results[q.dataset.q]=ok; updateScore(el,t);
+        });
+      });
+    }
+    if(t.t==='exam'){
+      el.querySelectorAll('.q').forEach(q=>q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        if(el.dataset.finished) return;
+        q.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
+      }));
+    }
+    el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(el,t,b.dataset.act));
+    el.querySelectorAll('.gapq input').forEach(inp=>inp.addEventListener('keydown',e=>{if(e.key==='Enter')act(el,t,'check')}));
+  });
+}
+function updateScore(el,t){
+  const total = t.items.length, vals = Object.values(el.results);
+  const sc = vals.filter(Boolean).length;
+  const sp = el.querySelector('[data-score]');
+  sp.style.display=''; sp.textContent = `${sc} / ${total}`;
+  sp.className = 'score ' + (vals.length<total?'':(sc/total>=.8?'good':sc/total>=.5?'mid':'low'));
+  if(vals.length===total){ el.dataset.complete=1; checkStepDone(); }
+}
+function act(el,t,a){
+  if(a==='reset'){ renderLesson(); return; }
+  if(t.t==='mcq'||t.t==='tf'){
+    if(a==='show') el.querySelectorAll('.q').forEach(q=>{ if(!q.dataset.done){q.dataset.done=1; q.querySelector('[data-ok="1"]').classList.add('ok'); q.querySelectorAll('.opt').forEach(x=>x.disabled=true);} });
+  }
+  if(t.t==='gap'){
+    el.querySelectorAll('.q').forEach(q=>{
+      const it = t.items[+q.dataset.q]; let all=true;
+      q.querySelectorAll('input').forEach(inp=>{
+        const alts = it.a[+inp.dataset.g].split('|');
+        const next = inp.nextElementSibling && inp.nextElementSibling.classList.contains('fix') ? inp.nextElementSibling : null;
+        if(next) next.remove();
+        if(a==='show'){ inp.value = alts[0]; inp.className='ok'; return; }
+        const ok = alts.some(x=>norm(x)===norm(inp.value));
+        inp.className = ok?'ok':'bad'; if(!ok) all=false;
+        if(!ok && inp.value.trim()) inp.insertAdjacentHTML('afterend',`<span class="fix">→ ${esc(alts[0])}</span>`);
+      });
+      if(a==='check') el.results[q.dataset.q]=all;
+    });
+    if(a==='check') updateScore(el,t);
+  }
+  if(t.t==='match'){
+    el.querySelectorAll('.mrow').forEach(r=>{
+      const sel=r.querySelector('select'); const right=t.items[+r.dataset.q][1];
+      if(a==='show'){ sel.value=right; sel.className='ok'; return; }
+      const ok = sel.value===right; sel.className=ok?'ok':'bad'; el.results[r.dataset.q]=ok;
+    });
+    if(a==='check') updateScore(el,t);
+  }
+  if(t.t==='exam' && a==='finish'){
+    const name = ($('#sname').value||'').trim();
+    if(!name){ $('#sname').focus(); $('#sname').style.borderColor='var(--bad)'; return; }
+    el.dataset.finished=1; let sc=0, answered=0;
+    el.querySelectorAll('.q').forEach(q=>{
+      const sel=q.querySelector('.sel'); if(sel) answered++;
+      if(sel && sel.dataset.ok==='1'){ sc++; sel.classList.add('ok'); }
+      else { if(sel) sel.classList.add('bad'); q.querySelector('[data-ok="1"]').classList.add('ok'); }
+      q.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    });
+    const pts = sc*0.5; const grade = Math.max(1, Math.round(pts));
+    const msg = grade>=10?'Excellent! You\'re ready for the director\'s test! 🌟':grade>=7?'Good job! Revise the red questions once more. 💪':grade>=4?'Not bad — go back to the steps with mistakes and revise. 📚':'Revise the rules in Lessons 1–3 and try again. You can do it! 🙂';
+    el.querySelector('[data-result]').innerHTML = `<div class="result"><p>${esc(name)}</p><div class="big">${grade}<small> / 12</small></div>
+      <p>Correct answers: ${sc} of ${t.items.length} (${pts} points)</p><p><b>${msg}</b></p><p style="font-size:13px">📸 Take a screenshot of this result.</p></div>`;
+    el.querySelector('[data-result]').scrollIntoView({behavior:'smooth',block:'center'});
+    el.dataset.complete=1; checkStepDone();
+  }
+}
+function checkStepDone(){
+  const all = [...document.querySelectorAll('.task')].every(e=>e.dataset.complete);
+  if(all){ progress[state.pair+'-'+state.step]=1; save();
+    const li = document.querySelectorAll('.steps li')[state.step];
+    if(li){ li.classList.add('done'); li.querySelector('.dot').textContent='✓'; } }
+}
+
+/* ---------- timer ---------- */
+function fmt(s){const m=Math.floor(s/60), r=s%60; return `${m}:${String(r).padStart(2,'0')}`}
+function toggleTimer(){
+  if(timer.run){ stopTimer(); return; }
+  timer.run=true; $('#tbtn').textContent='⏸ Pause';
+  timer.id=setInterval(()=>{ if(timer.left>0) timer.left--; const t=$('#tt'); if(!t){stopTimer();return}
+    t.textContent=fmt(timer.left); t.classList.toggle('low',timer.left<=60);
+    if(timer.left===0) stopTimer(); },1000);
+}
+function stopTimer(){ clearInterval(timer.id); timer.run=false; const b=$('#tbtn'); if(b) b.textContent='▶ Start'; }
+function resetTimer(){ stopTimer(); const s=DATA[state.pair].steps[state.step]; timer.left=s.min*60; const t=$('#tt'); t.textContent=fmt(timer.left); t.classList.remove('low'); }
+
+renderHome();
+</script>
+</body>
+</html>
